@@ -1,0 +1,24 @@
+{{- $field := .field -}}
+{{- $id := printf "%s-%s" .prefix $field.id -}}
+<div class="application-field">
+  <label for="{{ $id }}">{{ $field.label }}{{ if $field.required }} <span class="required-marker">(required)</span>{{ end }}</label>
+  {{ if eq $field.kind "select" }}
+    <select id="{{ $id }}" name="{{ $field.name }}" {{ if $field.required }}required{{ end }}>
+      <option value="" selected>Select one</option>
+      {{ range $field.options }}<option value="{{ .value }}">{{ .label }}</option>{{ end }}
+    </select>
+  {{ else if eq $field.kind "textarea" }}
+    <textarea id="{{ $id }}" name="{{ $field.name }}" rows="7" placeholder="{{ $field.placeholder }}" {{ if $field.required }}required{{ end }}></textarea>
+  {{ else }}
+    <input id="{{ $id }}" name="{{ $field.name }}" type="{{ $field.type | default "text" }}"
+      {{ with $field.placeholder }}placeholder="{{ . }}"{{ end }}
+      {{ with $field.autocomplete }}autocomplete="{{ . }}"{{ end }}
+      {{ with $field.inputmode }}inputmode="{{ . }}"{{ end }}
+      {{ with $field.pattern }}pattern="{{ . }}"{{ end }}
+      {{ with $field.title }}title="{{ . }}"{{ end }}
+      {{ with $field.min }}min="{{ . }}"{{ end }}
+      {{ with $field.max }}max="{{ . }}"{{ end }}
+      {{ with $field.step }}step="{{ . }}"{{ end }}
+      {{ if $field.required }}required{{ end }}>
+  {{ end }}
+</div>

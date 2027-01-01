@@ -1,0 +1,7 @@
+<fieldset class="application-organization">
+  <legend>Organization #{{ .number }}</legend>
+  {{- $prefix := .prefix -}}
+  {{ range .fields }}
+    {{ partial "scholarships/field.html" (dict "prefix" $prefix "field" .) }}
+  {{ end }}
+</fieldset>

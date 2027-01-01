@@ -1,0 +1,14 @@
+  <script>
+    window.syna = {
+      {{ if .Site.Params.unsafeEvents }}{{ print "enabledUnsafeEvents: true," | safeJS }}{{ end }}
+    };
+  </script>
+  {{- $script_template := resources.Get "scripts/syna-head.js" -}}
+  {{- $script := $script_template | resources.Minify | resources.Fingerprint }}
+  <script src="{{ $script.RelPermalink }}"></script>
+
+  {{- range (.Scratch.Get "page_config") -}}
+    {{- range .Params.config -}}
+      {{- partial "helpers/config.html" (dict "root" $ "head" true "type" .type "data" .) -}}
+    {{- end -}}
+  {{- end -}}

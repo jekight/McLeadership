@@ -1,0 +1,39 @@
+{{- $page_title := partial "helpers/page-title.html" (dict "page" . "self" .) -}}
+{{- $title := $page_title -}}
+{{- if not .IsHome -}}{{- $title = printf "%s · %s" $page_title .Site.Title -}}{{- end -}}
+{{- $description := .Description | default .Site.Params.description | plainify -}}
+{{- $image := (.Params.image | default .Site.Params.image) | absURL -}}
+
+  <meta name="theme" content="Syna">
+  <meta name="theme-version" content="v0.18.0">
+  <meta name="theme-url" content="https://syna.okkur.org">
+  <meta name="theme-description" content="Highly customizable open source theme for Hugo based static websites">
+  <meta name="theme-author" content="Okkur Labs">
+  <meta name="theme-author-url" content="https://about.okkur.org">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="google" content="notranslate" />
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="description" content="{{ $description }}">
+  <link rel="canonical" href="{{ .Permalink }}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{ .Site.Title }}">
+  <meta property="og:title" content="{{ $page_title }}">
+  <meta property="og:description" content="{{ $description }}">
+  <meta property="og:url" content="{{ .Permalink }}">
+  <meta property="og:image" content="{{ $image }}">
+  <meta property="og:image:alt" content="{{ .Site.Params.name }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ $title }}">
+  <meta name="twitter:description" content="{{ $description }}">
+  <meta name="twitter:url" content="{{ .Permalink }}">
+  <meta name="twitter:image" content="{{ $image }}">
+  <meta name="twitter:image:alt" content="{{ .Site.Params.name }}">
+  {{ with .Site.Params.name -}}<meta name="author" content="{{ . }}">{{- end }}
+
+  {{ hugo.Generator }}
+
+  <title>
+    {{- $title -}}
+  </title>

@@ -1,0 +1,420 @@
+{
+  "fields": {
+    "fname": {
+      "id": "fname",
+      "name": "firstname",
+      "label": "First Name:",
+      "kind": "input",
+      "type": "text",
+      "placeholder": "Your first name...",
+      "required": true,
+      "autocomplete": "given-name"
+    },
+    "lname": {
+      "id": "lname",
+      "name": "lastname",
+      "label": "Last Name:",
+      "kind": "input",
+      "type": "text",
+      "placeholder": "Your last name...",
+      "required": true,
+      "autocomplete": "family-name"
+    },
+    "birthdate": {
+      "id": "birthdate",
+      "name": "birthdate",
+      "label": "Birthdate:",
+      "kind": "input",
+      "type": "date",
+      "autocomplete": "bday"
+    },
+    "street-address": {
+      "id": "street-address",
+      "name": "street address",
+      "label": "Street Address:",
+      "kind": "input",
+      "type": "text",
+      "placeholder": "Ex. 1234 Street Name...",
+      "autocomplete": "street-address"
+    },
+    "city": {
+      "id": "city",
+      "name": "city",
+      "label": "City:",
+      "kind": "input",
+      "type": "text",
+      "placeholder": "Your city...",
+      "autocomplete": "address-level2"
+    },
+    "state": {
+      "id": "state",
+      "name": "state",
+      "label": "State:",
+      "kind": "input",
+      "type": "text",
+      "placeholder": "Ex. Georgia...",
+      "autocomplete": "address-level1"
+    },
+    "zip-code": {
+      "id": "zip-code",
+      "name": "zip code",
+      "label": "Zip Code:",
+      "kind": "input",
+      "type": "text",
+      "placeholder": "Your Zip Code...",
+      "autocomplete": "postal-code",
+      "inputmode": "numeric",
+      "pattern": "[0-9]{5}(-[0-9]{4})?",
+      "title": "Enter a 5-digit ZIP code or ZIP+4, such as 01234 or 01234-5678."
+    },
+    "home-phone": {
+      "id": "home-phone",
+      "name": "home phone",
+      "label": "Home Phone:",
+      "kind": "input",
+      "type": "tel",
+      "placeholder": "###-###-####",
+      "autocomplete": "home tel"
+    },
+    "cell-phone": {
+      "id": "cell-phone",
+      "name": "cell phone",
+      "label": "Cell Phone:",
+      "kind": "input",
+      "type": "tel",
+      "placeholder": "###-###-####",
+      "autocomplete": "mobile tel"
+    },
+    "email": {
+      "id": "email",
+      "name": "email",
+      "label": "Email:",
+      "kind": "input",
+      "type": "email",
+      "placeholder": "janedoe@email.com",
+      "required": true,
+      "autocomplete": "email"
+    },
+    "high-school": {
+      "id": "high-school",
+      "name": "high school",
+      "label": "High School:",
+      "kind": "input",
+      "type": "text",
+      "placeholder": "Your High School's Name...",
+      "required": true
+    },
+    "gpa": {
+      "id": "gpa",
+      "name": "gpa",
+      "label": "GPA:",
+      "kind": "input",
+      "type": "number",
+      "placeholder": "Ex. 3.00",
+      "step": "0.01",
+      "min": "0",
+      "max": "6",
+      "required": true
+    },
+    "anticipated-college": {
+      "id": "anticipated-college",
+      "name": "anticipated college",
+      "label": "Anticipated College:",
+      "kind": "input",
+      "type": "text",
+      "placeholder": "Ex. Georgia Tech University"
+    },
+    "anticipated-major": {
+      "id": "anticipated-major",
+      "name": "anticipated major",
+      "label": "Anticipated Major:",
+      "kind": "input",
+      "type": "text",
+      "placeholder": "Ex. Education, Business, Finance, Biology, etc."
+    },
+    "anticipated-start-date": {
+      "id": "anticipated-start-date",
+      "name": "anticipated start date",
+      "label": "Anticipated Start Date:",
+      "kind": "input",
+      "type": "date"
+    },
+    "housing-plans": {
+      "id": "housing-plans",
+      "name": "housing plans",
+      "label": "Housing Plans:",
+      "kind": "select",
+      "options": [
+        {
+          "value": "On Campus",
+          "label": "On Campus"
+        },
+        {
+          "value": "Off Campus",
+          "label": "Off Campus"
+        }
+      ]
+    },
+    "applied-for-fafsa": {
+      "id": "applied-for-fafsa",
+      "name": "applied for FAFSA",
+      "label": "Have you applied for FAFSA?",
+      "kind": "select",
+      "options": [
+        {
+          "value": "Yes, I applied",
+          "label": "Yes I applied"
+        },
+        {
+          "value": "No, I have not applied",
+          "label": "No I have not applied"
+        }
+      ]
+    },
+    "fafsa-award-amount": {
+      "id": "fafsa-award-amount",
+      "name": "FAFSA Award Amount",
+      "label": "FAFSA Award Amount:",
+      "kind": "input",
+      "type": "text",
+      "placeholder": "Dollar amount awarded. Ex: $3000 per year"
+    },
+    "family-contribution-amount": {
+      "id": "family-contribution-amount",
+      "name": "Family Contribution Amount",
+      "label": "Family Contribution Amount:",
+      "kind": "input",
+      "type": "text",
+      "placeholder": "Ex. $5000 per semester"
+    },
+    "job": {
+      "id": "job",
+      "name": "job",
+      "label": "Do you have a job?",
+      "kind": "select",
+      "options": [
+        {
+          "value": "Yes",
+          "label": "Yes"
+        },
+        {
+          "value": "No",
+          "label": "No"
+        }
+      ]
+    },
+    "company-name": {
+      "id": "company-name",
+      "name": "company name",
+      "label": "Where do you work?",
+      "kind": "input",
+      "type": "text",
+      "placeholder": "Name of the place where you work..."
+    },
+    "job-title": {
+      "id": "job-title",
+      "name": "Job Title",
+      "label": "Job Title:",
+      "kind": "input",
+      "type": "text",
+      "placeholder": "Ex. Cashier"
+    },
+    "self-contribution": {
+      "id": "self-contribution",
+      "name": "self contribution",
+      "label": "How much can you contribute to your college education?",
+      "kind": "input",
+      "type": "text",
+      "placeholder": "Ex. $2500 per year"
+    },
+    "other-scholarships": {
+      "id": "other-scholarships",
+      "name": "other scholarships",
+      "label": "Applied to other scholarships?",
+      "kind": "select",
+      "options": [
+        {
+          "value": "Yes, I have applied to others",
+          "label": "Yes, I have applied to others"
+        },
+        {
+          "value": "No, I have not applied to others",
+          "label": "No, I have not applied to others"
+        }
+      ]
+    },
+    "hobbies": {
+      "id": "hobbies",
+      "name": "hobbies",
+      "label": "Your Hobbies:",
+      "kind": "textarea",
+      "placeholder": "Tell us about your hobbies..."
+    },
+    "strengths": {
+      "id": "strengths",
+      "name": "strengths",
+      "label": "Your Strengths:",
+      "kind": "textarea",
+      "placeholder": "Tell us about your strengths..."
+    },
+    "areas-of-growth": {
+      "id": "areas-of-growth",
+      "name": "areas of growth",
+      "label": "Your Areas of Growth:",
+      "kind": "textarea",
+      "placeholder": "Tell us about your areas of growth..."
+    },
+    "fun": {
+      "id": "fun",
+      "name": "fun",
+      "label": "How do you have fun?",
+      "kind": "textarea",
+      "placeholder": "Tell us what you do for fun..."
+    },
+    "express-yourself": {
+      "id": "express-yourself",
+      "name": "express yourself",
+      "label": "How do you express yourself?",
+      "kind": "textarea",
+      "placeholder": "Tell us how you express yourself..."
+    },
+    "love-others": {
+      "id": "love-others",
+      "name": "love others",
+      "label": "How do you express your love to others?",
+      "kind": "textarea",
+      "placeholder": "Tell us how you express your love to others..."
+    },
+    "stand-out": {
+      "id": "stand-out",
+      "name": "stand out",
+      "label": "How do you stand out from other applicants?",
+      "kind": "textarea",
+      "placeholder": "Tell us how you stand out from other applicants..."
+    },
+    "volunteer-experience": {
+      "id": "volunteer-experience",
+      "name": "volunteer experience",
+      "label": "Volunteer experience?",
+      "kind": "select",
+      "options": [
+        {
+          "value": "No",
+          "label": "No"
+        },
+        {
+          "value": "Yes",
+          "label": "Yes"
+        }
+      ]
+    },
+    "essay": {
+      "id": "essay",
+      "name": "essay",
+      "label": "Essay:",
+      "kind": "textarea",
+      "placeholder": "Your essay...",
+      "required": true
+    }
+  },
+  "organizations": [
+    [
+      {
+        "id": "organization-name-1",
+        "name": "Organization Name #1",
+        "label": "Organization Name:",
+        "kind": "input",
+        "type": "text",
+        "placeholder": "Organization Name..."
+      },
+      {
+        "id": "organization-1-address",
+        "name": "Organization Address #1",
+        "label": "Organization Address:",
+        "kind": "input",
+        "type": "text",
+        "placeholder": "Ex. 1234 Street Name Atlanta, GA 30213"
+      },
+      {
+        "id": "organization-1-phone",
+        "name": "Organization Phone #1",
+        "label": "Organization Contact Phone:",
+        "kind": "input",
+        "type": "tel",
+        "placeholder": "###-###-####"
+      },
+      {
+        "id": "organization-1-contact",
+        "name": "Organization #1 Contact",
+        "label": "Organization Contact Person:",
+        "kind": "input",
+        "type": "text",
+        "placeholder": "Organization Contact Person..."
+      },
+      {
+        "id": "organization-1-dates",
+        "name": "Organization #1 Dates",
+        "label": "Dates of Service:",
+        "kind": "input",
+        "type": "text",
+        "placeholder": "Ex. 01/01/20 through 12/31/20"
+      },
+      {
+        "id": "organization-1-responsibilities",
+        "name": "Organization #1 Responsibilities",
+        "label": "Responsibilities:",
+        "kind": "textarea",
+        "placeholder": "Your Responsibilities..."
+      }
+    ],
+    [
+      {
+        "id": "organization-name-2",
+        "name": "Organization Name #2",
+        "label": "Organization Name:",
+        "kind": "input",
+        "type": "text",
+        "placeholder": "Organization Name..."
+      },
+      {
+        "id": "organization-2-address",
+        "name": "Organization Address #2",
+        "label": "Organization Address:",
+        "kind": "input",
+        "type": "text",
+        "placeholder": "Ex. 1234 Street Name Atlanta, GA 30213"
+      },
+      {
+        "id": "organization-2-phone",
+        "name": "Organization Phone #2",
+        "label": "Organization Contact Phone:",
+        "kind": "input",
+        "type": "tel",
+        "placeholder": "###-###-####"
+      },
+      {
+        "id": "organization-2-contact",
+        "name": "Organization #2 Contact",
+        "label": "Organization Contact Person:",
+        "kind": "input",
+        "type": "text",
+        "placeholder": "Organization Contact Person..."
+      },
+      {
+        "id": "organization-2-dates",
+        "name": "Organization #2 Dates",
+        "label": "Dates of Service:",
+        "kind": "input",
+        "type": "text",
+        "placeholder": "Ex. 01/01/20 through 12/31/20"
+      },
+      {
+        "id": "organization-2-responsibilities",
+        "name": "Organization #2 Responsibilities",
+        "label": "Responsibilities:",
+        "kind": "textarea",
+        "placeholder": "Your Responsibilities..."
+      }
+    ]
+  ]
+}

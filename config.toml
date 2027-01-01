@@ -35,10 +35,8 @@ lastmod = ["lastmod", ":git", "date"]
   # Theme customizations
   # Assets relative to 'static/'
   [params.custom]
-    favicon = "Logo.png"
-    favicon_ico_sizes = "16x16 32x32"
-    favicon_png = "Logo.png"
-    favicon_svg = "logo.svg"
+    favicon_png = "images/Logo-small.png"
+    favicon_svg = "images/logo.svg"
 
   # Piwik tracking
   [params.analytics.piwik]
