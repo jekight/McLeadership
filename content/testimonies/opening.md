@@ -1,7 +1,7 @@
 +++
 fragment = "content"
 #disabled = true
-date = "06-02-2020"
+date = "2020-06-02"
 weight = 200
 background = "success"
 align = "center"

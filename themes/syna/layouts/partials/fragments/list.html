@@ -1,12 +1,16 @@
 {{- $self := . -}}
+{{- $current_permalink := .root.Permalink -}}
+{{- with .page -}}
+  {{- $current_permalink = .Permalink -}}
+{{- end -}}
 {{- .page_scratch.Add "js" (dict "file" "syna-collapse.js") -}}
 
 {{- $list_pages := partial "helpers/list-pages.html" (dict "Site" .Site "Params" .Params "root" .root "page_scratch" .page_scratch) -}}
-{{- $render_pagination := $list_pages.render_pagination -}}
+{{- $render_pagination := $list_pages.renderPagination -}}
 {{- $sorted_pages := $list_pages.sorted_pages -}}
 
 {{- $bg := .self.Scratch.Get "bg" }}
-{{- partial "helpers/container.html" (dict "start" true "in_slot" .in_slot "bg" $bg "Name" .Name "Params" .Params) -}}
+{{- partial "helpers/container.html" (dict "start" true "in_slot" .in_slot "bg" $bg "id" .id "Params" .Params) -}}
   {{- partial "helpers/section-header.html" (dict "self" $self.self "bg" $bg "params" .Params) }}
   <div class="row mx-0
     {{- partial "helpers/text-color.html" (dict "self" $self.self "light" "secondary") -}}
@@ -19,9 +23,16 @@
         {{- $self.page_scratch.Add "article_page_fragments" . -}}
       {{- end -}}
       {{- $content_page := first 1 (where ($self.page_scratch.Get "article_page_fragments") "Params.fragment" "in" "content") -}}
-      {{- $page_id := index (last 1 (findRE "[^\\/]+" .File.Dir)) 0 -}}
+      {{- $page_id := .RelPermalink -}}
+      {{- with .File -}}
+        {{- with (last 1 (findRE "[^\\/]+" .Dir)) -}}
+          {{- $page_id = index . 0 -}}
+        {{- else -}}
+          {{- $page_id = .ContentBaseName -}}
+        {{- end -}}
+      {{- end -}}
       {{- $display_summary := or (not (isset $self.Params "summary")) (eq $self.Params.summary true) -}}
-      {{- $slot_context := dict "page" $page "content_fragment" (index $content_page 0) -}}
+      {{- $slot_context := dict "page" $page "content_fragment" (cond (gt (len $content_page) 0) (index $content_page 0) nil) -}}
       {{- partial "helpers/slot.html" (dict "root" $ "slot" "before-item" "data" $slot_context) -}}
       {{- if $self.Params.tiled -}}
         <div class="col-lg-6 col-12 mb-2 d-flex">
@@ -44,7 +55,7 @@
               {{- if $self.Params.tiled }}
                 <div class="card-title">
               {{- end }}
-                <div class="col-12 pl-0
+                <div class="col-12 pl-0 pb-1
                   {{- partial "helpers/text-color.html" (dict "self" $self.self) -}}
                 ">
                   <div
@@ -56,7 +67,7 @@
                     class="row align-items-center justify-content-between mx-0 article-title">
                     {{- if $display_summary }}
                       <h4 class="col px-0 m-0
-                        {{- if eq $.page.Permalink .Permalink }} active-page {{- end -}}
+                        {{- if eq $current_permalink .Permalink }} active-page {{- end -}}
                       ">
                         <a href="{{ .Permalink }}">
                           {{- $page_title | markdownify -}}
@@ -64,7 +75,7 @@
                       </h4>
                     {{- else }}
                       <h5 class="col px-0 m-0
-                        {{- if eq $.page.Permalink .Permalink }} active-page {{- end -}}
+                        {{- if eq $current_permalink .Permalink }} active-page {{- end -}}
                       ">
                         <a href="{{ .Permalink }}">
                           {{- $page_title | markdownify -}}
@@ -79,7 +90,7 @@
                   </div>
                 </div>
                 {{- if or (and $self.Params.tiled $self.Params.display_date) (and (ne $self.Params.display_categories false) .Params.categories) -}}
-                  <div class="col-12 pb-1 px-0">
+                  <div class="col-12 pb-2 px-0">
                     {{- if and $self.Params.tiled $self.Params.display_date -}}
                       {{- range $content_page -}}
                         {{- partial "helpers/publish-date.html" (dict "root" . "background" $bg) -}}
@@ -97,29 +108,29 @@
               {{- end -}}
             {{- end -}}
             {{- if $self.Params.collapsible -}}
-              <div class="collapse {{- if eq $.page.Permalink .Permalink }} show {{- end }}">
+              <div class="collapse {{- if eq $current_permalink .Permalink }} show {{- end }}">
             {{- end -}}
               {{- range $content_page }}
                 {{- if and (ne $self.Params.images false) .Params.asset -}}
                   {{- $file_path := strings.TrimSuffix ".md" (replace .File.Path "/index.md" "") -}}
                   {{- $page_scratch := $.page_scratch -}}
                   {{- $root := (dict "page" (dict "file_path" $file_path) "page_scratch" $page_scratch "page" $page) }}
-                  <div class="col-12
+                  <div class="col-12 mt-1
                     {{- printf " p%s-0" (cond (eq $self.Params.tiled true) "x" "l") -}}
                   ">
                     <img
                       src="{{ partial "helpers/image.html" (dict "root" $root "asset" .Params.asset) }}"
                       alt="{{ .Params.subtitle | default $page_title }}"
-                      class="img-fluid mb-4">
+                      class="img-fluid mb-2">
                   </div>
                 {{- end -}}
               {{- end -}}
               {{- if $display_summary }}
-                <div class="col-12 pl-0
+                <div class="col-12 pl-0 mt-2
                   {{- partial "helpers/text-color.html" (dict "self" $self.self "light" "secondary") -}}
                 ">
                   {{- range $content_page }}
-                    {{ cond (isset .Params "summary") (.Params.summary | markdownify) .Summary }}
+                    {{ cond (ne .RawSummary "") (.RawSummary | markdownify) .Summary }}
                     {{- if and (not $self.Params.tiled) (ne $self.Params.read_more false) -}}
                       {{- if or $self.Params.read_more .Truncated }}
                         <a class="badge 
@@ -128,7 +139,7 @@
                           {{- else -}}
                             {{- printf " badge-%s" "secondary" -}}
                           {{- end -}}
-                        " href="{{ .Permalink }}">{{ i18n "content.readmore" | default "Read more..." }}</a>
+                        " href="{{ $page.Permalink }}">{{ i18n "content.readmore" | default "Read more..." }}</a>
                       {{- end -}}
                     {{- end -}}
                   {{- end -}}
@@ -143,7 +154,7 @@
             {{- range $content_page }}
               {{- if and (ne $self.Params.read_more false) (or $self.Params.read_more .Truncated) }}
                 <div class="card-footer">
-                  <a href="{{ .Permalink }}">{{ i18n "content.readmore" | default "Read more..." }}</a>
+                  <a href="{{ $page.Permalink }}">{{ i18n "content.readmore" | default "Read more..." }}</a>
                 </div>
               {{- end -}}
             {{- end -}}

@@ -1,11 +1,11 @@
 # Site settings
 baseurl = "/"
 relativeurls = false
-languageCode = "en-us"
+locale = "en-us"
 title = "McLeadership Youth and Mentoring Foundation"
 theme = "syna"
 enableGitInfo = true
-version = "0.16.0"
+version = "0.18.0"
 ignoreFiles = ["\\.Rmd$", "\\.Rmarkdown$", "_files$", "_cache$"] 
 
 

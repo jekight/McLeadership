@@ -1,7 +1,7 @@
 +++
 fragment = "item"
 #disabled = false
-date = "06-03-2020"
+date = "2020-06-03"
 weight = 400
 background = "secondary"
 align = "right"

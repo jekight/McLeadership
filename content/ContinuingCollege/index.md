@@ -1,4 +1,4 @@
 +++
 title = "Continuing College Scholarship"
-date = "08/04/2020"
+date = "2020-08-04"
 +++
