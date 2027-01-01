@@ -30,7 +30,7 @@ title = "McLeadership Website"
   
 [[buttons]]
   text = "Back To School"
-  url = "/images/Back_To_School_Flyer.pdf/"
+  url = "/images/Back_To_School_Flyer.pdf"
   color = "primary"
 
 +++

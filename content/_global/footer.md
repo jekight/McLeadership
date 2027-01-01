@@ -9,7 +9,7 @@ background = "dark"
 
 [asset]
   title = "Logo Title"
-  image = "Logo.png"
+  image = "Logo-small.png"
   text = "Logo Subtext"
   url = "#"
 +++
