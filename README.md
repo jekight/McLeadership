@@ -27,3 +27,18 @@ Bootstrap 3 script injection (Syna supplies its own Bootstrap 4 assets).
 
 Local verification covers the Hugo build and page rendering. Netlify form
 submission and reCAPTCHA still require a deployed preview to verify end to end.
+
+## Site overrides and metadata
+
+- `layouts/partials/head.html` overrides Syna's head to use each page's description
+  consistently in search and sharing metadata, with canonical URLs and a logo
+  fallback for sharing images. Compare this override when updating Syna.
+- `assets/styles/_scholarship-application.scss` contains shared, scoped styles for
+  both scholarship forms. Their templates contain fragments rather than nested
+  HTML documents; existing field names and Netlify attributes are preserved.
+- The production base URL is `https://mcleadershipatl.com/`. Netlify preview and
+  branch builds override it with `DEPLOY_PRIME_URL`.
+- Contact and tutoring submissions use the distinct Netlify form names
+  `general-contact` and `tutoring-inquiry`. After deployment, check detection and
+  notification settings for both names and test submissions on Netlify. Existing
+  submissions under `defaultContact` are not migrated by this source change.

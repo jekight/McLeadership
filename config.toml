@@ -1,5 +1,5 @@
 # Site settings
-baseurl = "/"
+baseurl = "https://mcleadershipatl.com/"
 relativeurls = false
 locale = "en-us"
 title = "McLeadership Youth and Mentoring Foundation"
@@ -26,7 +26,8 @@ lastmod = ["lastmod", ":git", "date"]
 
 [params]
   name = "McLeadership Youth & Mentoring Foundation"
-  description = "Website"
+  description = "McLeadership Youth & Mentoring Foundation helps young people grow through mentoring, after-school programs, tutoring, and scholarships."
+  image = "images/Logo.png"
 
   [params.style]
     background = "primary"
